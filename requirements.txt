@@ -1,0 +1,40 @@
+# Django 框架
+django>=4.2
+djangorestframework>=3.14
+django-cors-headers>=4.3
+django-environ>=0.11.2
+drf-spectacular>=0.27.1  # OpenAPI文档
+djangorestframework-simplejwt>=5.3.0  # JWT认证
+celery>=5.3.0  # 异步任务
+redis>=5.0.0  # Redis客户端
+django-redis>=5.4.0  # Django Redis缓存
+psycopg2-binary>=2.9.9  # PostgreSQL适配器
+
+# LangChain 生态（LLM + 向量数据库）
+langchain>=0.1
+langchain-community>=0.0
+langchain-openai>=0.0
+langchain-text-splitters>=0.0.1
+
+# 向量数据库
+chromadb>=0.4
+# 可选：未来替换为Milvus/FAISS/Weaviate
+pymilvus>=2.3.0
+faiss-cpu>=1.7.0
+weaviate-client>=4.0.0
+
+# OpenAI
+openai>=1.0
+
+# 文档解析
+python-docx>=1.0   # 支持 .docx 文件
+pypdf>=3.0         # 支持 .pdf 文件
+
+# 其他工具
+python-dotenv>=1.0.0  # 环境变量
+gunicorn>=21.0.0  # WSGI服务器
+uvicorn>=0.30.0  # ASGI服务器
+fastapi>=0.104.0  # FastAPI框架
+python-multipart>=0.0.6  # FastAPI表单支持
+pydantic>=2.0.0  # 数据验证
+pydantic-settings>=2.0.0  # 设置管理

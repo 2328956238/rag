@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 智能知识库系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #4a6fa5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 24px;
+        }
+        .card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .api-endpoint {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        .nav-user {
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+        }
+        .nav-user:hover {
+            color: white;
+        }
+        #loadingSpinner {
+            display: none;
+            align-items: center;
+        }
+        .answer-source {
+            background-color: #f8f9fa;
+            border-left: 3px solid #0d6efd;
+            padding: 8px 12px;
+            margin-top: 10px;
+            border-radius: 0 4px 4px 0;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            .input-group-lg {
+                flex-direction: column;
+            }
+            .input-group-lg .form-control {
+                border-radius: 0.375rem;
+                margin-bottom: 10px;
+            }
+            .input-group-lg .btn {
+                width: 100%;
+                border-radius: 0.375rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-brain"></i> RAG 知识库
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- 登录/用户状态 -->
+                    <li class="nav-item" id="navLogin">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-box-arrow-in-right"></i> 登录
+                        </a>
+                    </li>
+                    <li class="nav-item d-none" id="navUser">
+                        <span class="nav-link nav-user">
+                            <i class="bi bi-person-circle"></i> <span id="navUsername"></span>
+                        </span>
+                    </li>
+                    <li class="nav-item d-none" id="navLogout">
+                        <a class="nav-link" href="#" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right"></i> 退出
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/">管理后台</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/api/swagger/">API文档</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/api/health/">健康检查</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 登录弹窗 -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-lock"></i> 用户登录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">用户名</label>
+                        <input type="text" class="form-control" id="loginUsername" placeholder="请输入用户名">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码">
+                    </div>
+                    <div class="alert alert-danger d-none" id="loginError"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="loginBtn">
+                        <span id="loginBtnText">登录</span>
+                        <span id="loginSpinner" class="spinner-border spinner-border-sm" style="display:none"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文档上传弹窗 -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-cloud-upload"></i> 上传文档</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">选择文件</label>
+                        <input type="file" class="form-control" id="uploadFile" accept=".pdf,.docx,.txt">
+                        <div class="form-text">支持 PDF、DOCX、TXT 格式</div>
+                    </div>
+                    <div class="alert alert-info" id="uploadTip">
+                        <i class="bi bi-info-circle"></i> 请先登录后再上传文档
+                    </div>
+                    <div class="alert alert-danger d-none" id="uploadError"></div>
+                    <div class="alert alert-success d-none" id="uploadSuccess"></div>
+                    <div class="progress d-none" id="uploadProgress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-primary" id="uploadBtn" disabled>
+                        <span id="uploadBtnText">上传</span>
+                        <span id="uploadSpinner" class="spinner-border spinner-border-sm" style="display:none"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 英雄区域 -->
+    <section class="hero text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">RAG 智能知识库系统</h1>
+            <p class="lead mb-4">基于 Django + FastAPI + LangChain 构建的智能文档问答系统</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="请输入您的问题，我将基于知识库回答..." id="queryInput">
+                        <button class="btn btn-light" type="button" id="askButton">
+                            <i class="bi bi-search"></i> 提问
+                        </button>
+                    </div>
+                    <div class="mt-3 text-start" id="answerContainer" style="display: none;">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0"><i class="bi bi-chat-left-text"></i> 回答</h5>
+                                    <button class="btn btn-sm btn-outline-secondary" id="copyAnswerBtn" title="复制答案">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                                <p id="answerText" class="mb-2"></p>
+                                <small class="text-muted" id="answerSource"></small>
+                                <small class="text-muted d-block mt-1" id="answerMeta"></small>
+                                <div class="mt-2" id="loadingSpinner">
+                                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                        <span class="visually-hidden">加载中...</span>
+                                    </div>
+                                    <span class="ms-2">正在生成答案...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特点 -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">核心功能</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="bi bi-file-earmark-richtext"></i>
+                            </div>
+                            <h4 class="card-title">文档上传</h4>
+                            <p class="card-text">支持 PDF、DOCX、TXT 等多种格式的文档上传，智能分块存储。</p>
+                            <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                                <i class="bi bi-cloud-upload"></i> 上传文档
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <h4 class="card-title">向量检索</h4>
+                            <p class="card-text">基于向量数据库进行语义检索，快速定位相关文档片段。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="bi bi-chat-left-text"></i>
+                            </div>
+                            <h4 class="card-title">智能问答</h4>
+                            <p class="card-text">基于 DeepSeek 大模型，结合检索结果生成精准答案。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API 接口 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">API 接口</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>主要端点</h4>
+                    <div class="api-endpoint">
+                        <strong>POST</strong> /api/upload/<br>
+                        <small>上传文档文件（需登录）</small>
+                    </div>
+                    <div class="api-endpoint">
+                        <strong>POST</strong> /api/query/<br>
+                        <small>提交问题并获取回答（无需登录）</small>
+                    </div>
+                    <div class="api-endpoint">
+                        <strong>GET</strong> /api/documents/<br>
+                        <small>获取文档列表（需登录）</small>
+                    </div>
+                    <div class="api-endpoint">
+                        <strong>GET</strong> /api/health/<br>
+                        <small>系统健康检查</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h4>快速开始</h4>
+                    <pre class="bg-dark text-light p-3 rounded">
+# 1. 获取 Token
+curl -X POST http://localhost:8000/api/token/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
+
+# 2. 上传文档
+curl -X POST http://localhost:8000/api/upload/ \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@document.pdf"
+
+# 3. 提问（无需登录）
+curl -X POST http://localhost:8000/api/query/ \
+  -H "Content-Type: application/json" \
+  -d '{"query":"什么是RAG？","k":3}'
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">技术栈</h2>
+            <div class="row text-center">
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-file-code-fill fs-1 text-primary"></i>
+                    <p>Django</p>
+                </div>
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-lightning-fill fs-1 text-warning"></i>
+                    <p>FastAPI</p>
+                </div>
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-robot fs-1 text-success"></i>
+                    <p>LangChain</p>
+                </div>
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-database fs-1 text-info"></i>
+                    <p>ChromaDB</p>
+                </div>
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-cpu fs-1 text-danger"></i>
+                    <p>Redis</p>
+                </div>
+                <div class="col-md-2 col-4 mb-4">
+                    <i class="bi bi-box-seam fs-1 text-secondary"></i>
+                    <p>Docker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>RAG 知识库系统</h5>
+                    <p>基于检索增强生成的智能问答系统，服务企业私有知识管理。</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>相关链接</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/admin/" class="text-light">管理后台</a></li>
+                        <li><a href="/api/swagger/" class="text-light">API文档</a></li>
+                        <li><a href="/api/health/" class="text-light">健康检查</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>技术支持</h5>
+                    <p>如有问题，请提交 Issue 或联系开发者。</p>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>&copy; 2024 RAG 知识库系统</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========== API 配置 ==========
+        const API_BASE = 'http://192.168.0.109:8000';
+
+        // ========== Token 管理 ==========
+        const TOKEN_KEY = 'rag_jwt_token';
+        const REFRESH_TOKEN_KEY = 'rag_jwt_refresh';
+        const USER_KEY = 'rag_username';
+
+        function getToken() {
+            return localStorage.getItem(TOKEN_KEY);
+        }
+
+        function setToken(access, refresh, username) {
+            localStorage.setItem(TOKEN_KEY, access);
+            localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
+            localStorage.setItem(USER_KEY, username);
+        }
+
+        function clearToken() {
+            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(REFRESH_TOKEN_KEY);
+            localStorage.removeItem(USER_KEY);
+        }
+
+        function updateNav() {
+            const token = getToken();
+            const username = localStorage.getItem(USER_KEY);
+            if (token && username) {
+                document.getElementById('navLogin').classList.add('d-none');
+                document.getElementById('navUser').classList.remove('d-none');
+                document.getElementById('navLogout').classList.remove('d-none');
+                document.getElementById('navUsername').textContent = username;
+            } else {
+                document.getElementById('navLogin').classList.remove('d-none');
+                document.getElementById('navUser').classList.add('d-none');
+                document.getElementById('navLogout').classList.add('d-none');
+            }
+        }
+
+        // ========== 登录 ==========
+        document.getElementById('loginBtn').addEventListener('click', async function() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            const btnText = document.getElementById('loginBtnText');
+            const spinner = document.getElementById('loginSpinner');
+
+            if (!username || !password) {
+                errorEl.textContent = '请输入用户名和密码';
+                errorEl.classList.remove('d-none');
+                return;
+            }
+
+            errorEl.classList.add('d-none');
+            btnText.textContent = '登录中...';
+            spinner.style.display = 'inline';
+            this.disabled = true;
+
+            try {
+                const resp = await fetch(API_BASE + '/api/token/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.detail || '用户名或密码错误');
+                }
+
+                const data = await resp.json();
+                setToken(data.access, data.refresh, username);
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                updateNav();
+                document.getElementById('loginPassword').value = '';
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.classList.remove('d-none');
+            } finally {
+                btnText.textContent = '登录';
+                spinner.style.display = 'none';
+                this.disabled = false;
+            }
+        });
+
+        // 回车登录
+        document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') document.getElementById('loginBtn').click();
+        });
+
+        // ========== 退出 ==========
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            clearToken();
+            updateNav();
+        });
+
+        // ========== 提问 ==========
+        document.getElementById('askButton').addEventListener('click', doQuery);
+        document.getElementById('queryInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') doQuery();
+        });
+
+        async function doQuery() {
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                alert('请输入问题');
+                return;
+            }
+
+            const answerContainer = document.getElementById('answerContainer');
+            const answerText = document.getElementById('answerText');
+            const answerSource = document.getElementById('answerSource');
+            const answerMeta = document.getElementById('answerMeta');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            answerText.textContent = '思考中...';
+            answerSource.textContent = '';
+            answerMeta.textContent = '';
+            answerContainer.style.display = 'block';
+            loadingSpinner.style.display = 'flex';
+            loadingSpinner.style.alignItems = 'center';
+
+            const token = getToken();
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) {
+                headers['Authorization'] = 'Bearer ' + token;
+            }
+
+            try {
+                const resp = await fetch(API_BASE + '/api/query/', {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({ query: query, k: 3 })
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.detail || '请求失败: ' + resp.status);
+                }
+
+                const data = await resp.json();
+                answerText.textContent = data.answer || '（无回答）';
+                if (data.sources && data.sources.length > 0) {
+                    answerSource.textContent = '来源: ' + data.sources[0].content.substring(0, 100) + '...';
+                } else {
+                    answerSource.textContent = '来源: 未使用知识库文档';
+                }
+                answerMeta.textContent = '检索到 ' + (data.docs_count || 0) + ' 个相关文档片段';
+
+            } catch (e) {
+                answerText.textContent = '查询失败: ' + e.message;
+                answerSource.textContent = '';
+                answerMeta.textContent = '';
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // ========== 复制答案 ==========
+        document.getElementById('copyAnswerBtn').addEventListener('click', function() {
+            const answerText = document.getElementById('answerText').textContent;
+            if (!answerText || answerText === '思考中...' || answerText.startsWith('查询失败')) {
+                alert('没有可复制的内容');
+                return;
+            }
+            navigator.clipboard.writeText(answerText).then(() => {
+                const originalIcon = this.innerHTML;
+                this.innerHTML = '<i class="bi bi-check"></i>';
+                this.classList.replace('btn-outline-secondary', 'btn-outline-success');
+                setTimeout(() => {
+                    this.innerHTML = originalIcon;
+                    this.classList.replace('btn-outline-success', 'btn-outline-secondary');
+                }, 2000);
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制');
+            });
+        });
+
+        // ========== 上传功能 ==========
+        const uploadModal = document.getElementById('uploadModal');
+        
+        // 监听上传弹窗打开
+        uploadModal.addEventListener('show.bs.modal', function() {
+            const token = getToken();
+            const uploadTip = document.getElementById('uploadTip');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadFile = document.getElementById('uploadFile');
+            
+            if (token) {
+                uploadTip.classList.add('d-none');
+                uploadBtn.disabled = false;
+            } else {
+                uploadTip.classList.remove('d-none');
+                uploadBtn.disabled = true;
+            }
+            
+            // 清空之前的状态
+            uploadFile.value = '';
+            document.getElementById('uploadError').classList.add('d-none');
+            document.getElementById('uploadSuccess').classList.add('d-none');
+            document.getElementById('uploadProgress').classList.add('d-none');
+        });
+
+        // 文件选择后启用上传按钮
+        document.getElementById('uploadFile').addEventListener('change', function() {
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = !getToken() || !this.files.length;
+        });
+
+        // 上传文档
+        document.getElementById('uploadBtn').addEventListener('click', async function() {
+            const fileInput = document.getElementById('uploadFile');
+            const file = fileInput.files[0];
+            const token = getToken();
+            
+            if (!token) {
+                alert('请先登录');
+                return;
+            }
+            
+            if (!file) {
+                alert('请选择文件');
+                return;
+            }
+
+            const errorEl = document.getElementById('uploadError');
+            const successEl = document.getElementById('uploadSuccess');
+            const progressEl = document.getElementById('uploadProgress');
+            const progressBar = progressEl.querySelector('.progress-bar');
+            const btnText = document.getElementById('uploadBtnText');
+            const spinner = document.getElementById('uploadSpinner');
+
+            // 重置状态
+            errorEl.classList.add('d-none');
+            successEl.classList.add('d-none');
+            progressEl.classList.remove('d-none');
+            progressBar.style.width = '0%';
+            btnText.textContent = '上传中...';
+            spinner.style.display = 'inline';
+            this.disabled = true;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const resp = await fetch(API_BASE + '/api/documents/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: formData
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.detail || '上传失败: ' + resp.status);
+                }
+
+                const data = await resp.json();
+                successEl.innerHTML = '<i class="bi bi-check-circle"></i> 上传成功！已分割为 ' + data.chunks_count + ' 个文本块';
+                successEl.classList.remove('d-none');
+                fileInput.value = '';
+                
+                // 3秒后关闭弹窗
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(uploadModal).hide();
+                }, 2000);
+
+            } catch (e) {
+                errorEl.textContent = e.message;
+                errorEl.classList.remove('d-none');
+            } finally {
+                btnText.textContent = '上传';
+                spinner.style.display = 'none';
+                progressEl.classList.add('d-none');
+                this.disabled = false;
+            }
+        });
+
+        // ========== 初始化 ==========
+        updateNav();
+    </script>
+</body>
+</html>

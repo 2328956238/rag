@@ -1,0 +1,1309 @@
+
+INFO 2026-04-18 20:13:33,152 views 29 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:13:33,153 vector_service 29 140073467650816 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 20:13:33,153 vector_service 29 140073467650816 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 20:14:03,114 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:14:03,120 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    final_prompt = self.prompt.format(context=context, question=query)
+                   ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    from langchain.prompts import PromptTemplate
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:14:03,123 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:16:09,186 views 29 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:16:10,866 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:16:10,866 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:16:10,869 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:19:06,898 views 232 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:19:06,899 vector_service 232 140073467650816 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 20:19:06,899 vector_service 232 140073467650816 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 20:19:10,536 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:19:10,537 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:19:10,539 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:22:55,906 views 177 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:22:55,907 vector_service 177 140073467650816 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 20:22:55,908 vector_service 177 140073467650816 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 20:22:57,753 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:22:57,755 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:22:57,757 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:33:39,742 views 29 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:33:42,965 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:33:42,965 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:33:42,968 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:36:01,612 views 177 140073467650816 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 20:36:02,534 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:36:02,535 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:36:02,535 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:49:58,259 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:49:59,777 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:49:59,778 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:49:59,781 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:14,812 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:15,522 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:15,522 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:15,523 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:16,132 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:16,426 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:16,427 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:16,428 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:17,764 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:17,987 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:17,988 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:17,989 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:18,139 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:18,292 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:18,383 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:18,384 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:18,384 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:18,460 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:18,612 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:18,824 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:18,825 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:18,826 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:19,506 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:19,506 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:19,507 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:19,585 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:19,586 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:19,587 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:23,947 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:24,170 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:24,171 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:24,171 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:24,696 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:24,848 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:24,896 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:24,896 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:24,897 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,009 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,162 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,369 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:25,369 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:25,370 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,371 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,511 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:25,511 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:25,512 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,514 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,574 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:25,575 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:25,576 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,632 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,667 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:25,667 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:25,668 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,794 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:25,862 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:25,862 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:25,863 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:25,953 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:26,031 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:26,031 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:26,032 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:26,131 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:26,171 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:26,172 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:26,173 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:26,289 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:26,323 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:26,323 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:26,324 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:26,448 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:26,500 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:26,500 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:26,501 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:26,616 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:27,022 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:52:27,022 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:27,023 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:27,025 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:28,243 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'fd8376155f0a8eda'}
+INFO 2026-04-18 20:52:28,243 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:28,244 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:28,245 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:28,248 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:28,521 vector_service 29 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'd15c6bf2a4ace85e'}
+INFO 2026-04-18 20:52:28,521 views 29 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:28,521 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:28,522 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:28,524 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:28,609 vector_service 232 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '7fe8d1e9d271a578'}
+INFO 2026-04-18 20:52:28,610 views 232 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:28,610 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:28,611 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:28,613 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:29,755 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'c9c54084f126ad03'}
+INFO 2026-04-18 20:52:29,755 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:29,755 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:29,756 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:29,758 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:29,927 vector_service 232 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '26bcd8fc7be638b2'}
+INFO 2026-04-18 20:52:29,927 views 232 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:29,927 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:29,928 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:29,930 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:29,939 vector_service 29 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'bbbcc8dc9f6cac7e'}
+INFO 2026-04-18 20:52:29,939 views 29 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:29,939 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:29,940 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:29,942 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:31,479 vector_service 29 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '9aff46a5d09bd83d'}
+INFO 2026-04-18 20:52:31,480 views 29 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:31,480 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'aeceb97bb83f34c9'}
+INFO 2026-04-18 20:52:31,480 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:31,480 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:31,480 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:31,481 log 29 140073467650816 Internal Server Error: /api/query/
+ERROR 2026-04-18 20:52:31,481 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:31,483 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:31,485 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:31,604 vector_service 232 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '0713ba2875169397'}
+INFO 2026-04-18 20:52:31,605 views 232 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:31,605 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:31,606 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:31,610 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:33,194 vector_service 232 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '06ca69e93225effb'}
+INFO 2026-04-18 20:52:33,194 views 232 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:33,195 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:33,196 log 232 140073467650816 Internal Server Error: /api/query/
+ERROR 2026-04-18 20:52:33,214 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '71b29d2cfa87f4d8'}
+INFO 2026-04-18 20:52:33,215 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:33,215 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:33,216 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:33,219 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 20:52:33,220 views 232 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:33,227 vector_service 29 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'a9563d3619e37335'}
+INFO 2026-04-18 20:52:33,227 views 29 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:33,228 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:33,229 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:52:33,232 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:35,257 vector_service 232 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '0ef5b42814433b84'}
+INFO 2026-04-18 20:52:35,257 views 232 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:35,258 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:35,258 log 232 140073467650816 Internal Server Error: /api/query/
+ERROR 2026-04-18 20:52:35,263 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '50e954738a4a4c02'}
+INFO 2026-04-18 20:52:35,263 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:35,264 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:35,265 log 177 140073467650816 Internal Server Error: /api/query/
+ERROR 2026-04-18 20:52:35,268 vector_service 29 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': '51b3cae4698eceb4'}
+INFO 2026-04-18 20:52:35,268 views 29 140073467650816 检索到 0 个相关文档片段
+INFO 2026-04-18 20:52:35,268 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+ERROR 2026-04-18 20:52:35,268 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:35,269 log 29 140073467650816 Internal Server Error: /api/query/
+WARNING 2026-04-18 20:52:35,382 log 232 140073467650816 Not Found: /static/admin/css/base.css
+WARNING 2026-04-18 20:52:35,386 log 232 140073467650816 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 20:52:35,386 log 29 140073467650816 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-04-18 20:52:35,388 log 232 140073467650816 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 20:52:35,392 log 232 140073467650816 Not Found: /static/admin/js/theme.js
+WARNING 2026-04-18 20:52:35,392 log 29 140073467650816 Not Found: /static/admin/css/responsive.css
+WARNING 2026-04-18 20:52:35,481 log 232 140073467650816 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-04-18 20:52:35,484 log 232 140073467650816 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 20:52:35,485 log 29 140073467650816 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 20:52:35,486 log 232 140073467650816 Not Found: /static/admin/css/responsive.css
+ERROR 2026-04-18 20:52:36,774 vector_service 177 140073467650816 相似度检索失败: Error code: 429 - {'error': {'message': 'Request Rate Reaches Maximum Limit', 'type': 'invalid_request_error', 'param': None, 'code': '429'}, 'request_id': 'c285c58b1e279502'}
+INFO 2026-04-18 20:52:36,774 views 177 140073467650816 检索到 0 个相关文档片段
+ERROR 2026-04-18 20:52:36,775 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 197, in post
+    answer = llm_service.generate_answer(query, context="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 90, in generate_answer
+    def generate_answer(self, query: str, context: str = "") -> str:
+                       ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:52:36,775 log 177 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:58:16,111 views 232 140073467650816 QueryView post called with data: {'query': 'ad', 'k': 3}
+INFO 2026-04-18 20:58:16,631 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:58:16,631 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:58:16,633 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:58:18,509 views 232 140073467650816 QueryView post called with data: {'query': 'ad', 'k': 3}
+INFO 2026-04-18 20:58:19,206 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:58:19,206 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:58:19,207 log 232 140073467650816 Internal Server Error: /api/query/
+WARNING 2026-04-18 20:58:22,936 log 232 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 20:58:22,990 log 29 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 20:58:22,995 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 20:58:22,995 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 20:58:22,995 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 20:58:22,998 log 29 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 20:58:23,000 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 20:58:23,001 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 20:58:23,012 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 20:58:23,017 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 20:58:23,018 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 20:58:23,019 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 20:58:52,927 views 29 140073467650816 QueryView post called with data: {'query': '你好'}
+INFO 2026-04-18 20:58:53,542 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:58:53,543 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:58:53,544 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 20:59:58,713 views 177 140073467650816 QueryView post called with data: {'query': '你好'}
+INFO 2026-04-18 20:59:59,554 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 20:59:59,555 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 20:59:59,556 log 177 140073467650816 Internal Server Error: /api/query/
+WARNING 2026-04-18 21:00:08,535 log 177 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:09,746 log 29 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:09,951 log 232 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:10,109 log 29 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:10,277 log 177 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:10,430 log 232 140073467650816 Not Found: /api/toekn
+WARNING 2026-04-18 21:00:19,017 log 177 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:19,060 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:19,067 log 29 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:19,065 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:19,070 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:19,071 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:19,071 log 177 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:19,079 log 177 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:19,084 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:19,093 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:19,096 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:19,099 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:20,261 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:20,308 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:20,313 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:20,317 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:20,320 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:20,322 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:20,322 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:20,323 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:20,326 log 177 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:20,342 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:20,342 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:20,342 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:20,436 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:20,493 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:20,500 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:20,509 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:20,519 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:20,520 log 177 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:20,520 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:20,522 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:20,527 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:20,528 log 29 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:20,531 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:20,531 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:20,637 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:20,685 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:20,695 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:20,696 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:20,696 log 177 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:20,700 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:20,702 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:20,703 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:20,705 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:20,707 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:20,708 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:20,713 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:20,817 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:20,870 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:20,877 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:20,878 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:20,883 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:20,883 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:20,883 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:20,888 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:20,889 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:20,892 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:20,894 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:20,894 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:20,997 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:21,040 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:21,045 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:21,048 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:21,050 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:21,051 log 177 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:21,055 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:21,055 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:21,057 log 177 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:21,058 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:21,061 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:21,062 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:24,082 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:24,129 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:24,135 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:24,137 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:24,141 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:24,142 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:24,144 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:24,145 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:24,145 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:24,148 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:24,164 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:24,164 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:24,335 log 177 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:24,399 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:24,402 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:24,404 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:24,407 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:24,409 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:24,411 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:24,412 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:24,413 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:24,428 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:24,428 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:24,429 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:24,546 log 29 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:24,629 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:24,633 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:24,637 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:24,638 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:24,640 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:24,643 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:24,647 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:24,650 log 177 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:24,651 log 29 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:24,653 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:24,655 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:24,749 log 232 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:24,804 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:24,814 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:24,816 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:24,817 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:24,819 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:24,819 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:24,821 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:24,824 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:24,827 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:24,826 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:24,841 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:38,321 log 177 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:38,351 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:38,357 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:38,359 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:38,359 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:38,359 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:38,361 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:38,361 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:38,363 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:38,366 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:38,367 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:38,368 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:38,740 log 232 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:38,775 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:38,775 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:38,777 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:38,778 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:38,777 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:38,780 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:38,781 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:38,782 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:38,790 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:38,794 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:38,794 log 232 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:00:38,897 log 177 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:00:38,935 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:00:38,939 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:00:38,944 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:00:38,945 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:00:38,946 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:00:38,947 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:00:38,949 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:00:38,949 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:00:38,954 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:00:38,955 log 29 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:00:38,957 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:00:44,015 views 177 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 21:00:44,504 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:00:44,504 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:00:44,505 log 177 140073467650816 Internal Server Error: /api/query/
+WARNING 2026-04-18 21:00:57,950 log 29 140073467650816 Not Found: /static/admin/css/base.css
+WARNING 2026-04-18 21:00:57,955 log 177 140073467650816 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-04-18 21:00:57,956 log 29 140073467650816 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 21:00:57,957 log 177 140073467650816 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 21:00:57,959 log 232 140073467650816 Not Found: /static/admin/css/responsive.css
+WARNING 2026-04-18 21:00:57,959 log 29 140073467650816 Not Found: /static/admin/js/theme.js
+WARNING 2026-04-18 21:00:57,972 log 177 140073467650816 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-04-18 21:00:57,974 log 232 140073467650816 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 21:00:57,975 log 177 140073467650816 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 21:00:57,976 log 29 140073467650816 Not Found: /static/admin/css/responsive.css
+INFO 2026-04-18 21:01:01,789 views 29 140073467650816 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 21:01:02,620 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:01:02,620 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:01:02,621 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 21:01:04,007 views 232 140073467650816 QueryView post called with data: {'query': 'awdawd', 'k': 3}
+INFO 2026-04-18 21:01:04,519 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:01:04,520 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:01:04,520 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 21:01:06,533 views 177 140073467650816 QueryView post called with data: {'question': 'test'}
+WARNING 2026-04-18 21:01:06,534 log 177 140073467650816 Bad Request: /api/query/
+WARNING 2026-04-18 21:01:11,528 log 29 140073467650816 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:01:11,569 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:01:11,573 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:01:11,574 log 29 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:01:11,575 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:01:11,576 log 177 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:01:11,577 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:01:11,580 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:01:11,584 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:01:11,586 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:01:11,588 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:01:11,589 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:01:14,284 views 29 140073467650816 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['awda']}>
+WARNING 2026-04-18 21:01:14,288 log 29 140073467650816 Bad Request: /api/query/
+WARNING 2026-04-18 21:01:14,323 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:01:14,327 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:01:14,327 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:01:14,329 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:01:14,329 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:01:14,331 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:01:14,332 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:01:14,334 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:01:14,335 log 29 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:01:14,337 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:01:14,345 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:01:22,958 views 232 140073467650816 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['你是谁']}>
+WARNING 2026-04-18 21:01:22,964 log 232 140073467650816 Bad Request: /api/query/
+WARNING 2026-04-18 21:01:22,997 log 29 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:01:23,002 log 232 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:01:23,006 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:01:23,007 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:01:23,009 log 177 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:01:23,009 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:01:23,011 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:01:23,012 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:01:23,013 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:01:23,015 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:01:23,015 log 177 140073467650816 Not Found: /static/rest_framework/js/default.js
+INFO 2026-04-18 21:01:42,427 views 232 140073467650816 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['{\r\n    "query": [\r\n        "你是谁"\r\n    ]\r\n}']}>
+WARNING 2026-04-18 21:01:42,432 log 232 140073467650816 Bad Request: /api/query/
+WARNING 2026-04-18 21:01:42,485 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:01:42,492 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:01:42,492 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:01:42,492 log 29 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:01:42,496 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:01:42,496 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:01:42,497 log 29 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:01:42,499 log 232 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:01:42,505 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:01:42,505 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:01:42,515 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:03:36,652 views 177 140073467650816 QueryView post called with data: {'query': 'awdawd', 'k': 3}
+INFO 2026-04-18 21:03:37,568 views 177 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:03:37,568 views 177 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:03:37,569 log 177 140073467650816 Internal Server Error: /api/query/
+WARNING 2026-04-18 21:03:51,659 log 232 140073467650816 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:03:51,697 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:03:51,701 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:03:51,702 log 29 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:03:51,705 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:03:51,705 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:03:51,706 log 177 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:03:51,708 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:03:51,708 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:03:51,710 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:03:51,713 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:03:51,713 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:04:04,522 log 29 140073467650816 Bad Request: /api/token/
+WARNING 2026-04-18 21:04:04,557 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:04:04,559 log 232 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:04:04,560 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:04:04,566 log 177 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:04:04,566 log 29 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:04:04,570 log 177 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:04:04,571 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:04:04,572 log 177 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:04:04,572 log 232 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:04:04,573 log 29 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:04:04,574 log 177 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:04:17,312 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:04:17,319 log 232 140073467650816 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:04:17,320 log 29 140073467650816 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:04:17,323 log 232 140073467650816 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:04:17,322 log 29 140073467650816 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:04:17,323 log 177 140073467650816 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:04:17,325 log 232 140073467650816 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:04:17,325 log 29 140073467650816 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:04:17,327 log 232 140073467650816 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:04:17,339 log 232 140073467650816 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:04:17,339 log 29 140073467650816 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:04:33,383 views 232 140073467650816 QueryView post called with data: {'query': '什么是RAG？', 'k': 3}
+INFO 2026-04-18 21:04:34,611 views 232 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:04:34,611 views 232 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+    f"文档{i+1}:\n{doc.page_content}"
+             ^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 兼容新旧版 langchain
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:04:34,612 log 232 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 21:08:13,566 views 29 140073467650816 QueryView post called with data: {'query': '什么是RAG？', 'k': 3}
+INFO 2026-04-18 21:08:14,601 views 29 140073467650816 检索到 3 个相关文档片段
+ERROR 2026-04-18 21:08:14,601 views 29 140073467650816 查询处理失败: No module named 'langchain.prompts'
+Traceback (most recent call last):
+  File "/app/rag/views.py", line 192, in post
+    result = llm_service.answer_with_rag(query, retrieved_docs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/rag/services/llm_service.py", line 68, in answer_with_rag
+  File "/app/rag/services/llm_service.py", line 42, in prompt
+    # 使用 langchain_core.prompts（LangChain >=1.0）
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'langchain.prompts'
+ERROR 2026-04-18 21:08:14,602 log 29 140073467650816 Internal Server Error: /api/query/
+INFO 2026-04-18 21:09:27,865 views 29 140280719336192 QueryView post called with data: {'query': '什么是RAG？', 'k': 3}
+INFO 2026-04-18 21:09:27,865 vector_service 29 140280719336192 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 21:09:27,865 vector_service 29 140280719336192 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 21:09:28,896 views 29 140280719336192 检索到 3 个相关文档片段
+WARNING 2026-04-18 21:09:52,660 log 28 140280719336192 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:09:52,662 log 28 140280719336192 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:09:52,666 log 28 140280719336192 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:09:52,670 log 29 140280719336192 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:09:52,671 log 28 140280719336192 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:09:52,674 log 28 140280719336192 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:09:52,678 log 28 140280719336192 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:09:52,679 log 29 140280719336192 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:09:52,681 log 28 140280719336192 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:09:52,684 log 29 140280719336192 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:09:54,417 log 30 140280719336192 Not Found: /static/rest_framework/css/prettify.css
+INFO 2026-04-18 21:10:04,035 views 28 140280719336192 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 21:10:04,036 vector_service 28 140280719336192 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 21:10:04,036 vector_service 28 140280719336192 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 21:10:06,745 views 28 140280719336192 检索到 3 个相关文档片段
+WARNING 2026-04-18 21:10:20,276 log 28 140280719336192 Not Found: /static/admin/css/base.css
+WARNING 2026-04-18 21:10:20,284 log 28 140280719336192 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-04-18 21:10:20,284 log 30 140280719336192 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 21:10:20,284 log 29 140280719336192 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 21:10:20,286 log 30 140280719336192 Not Found: /static/admin/css/responsive.css
+WARNING 2026-04-18 21:10:20,287 log 29 140280719336192 Not Found: /static/admin/js/theme.js
+WARNING 2026-04-18 21:10:20,303 log 30 140280719336192 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 21:10:20,303 log 28 140280719336192 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 21:10:20,304 log 29 140280719336192 Not Found: /static/admin/css/responsive.css
+WARNING 2026-04-18 21:10:20,306 log 28 140280719336192 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-04-18 21:10:23,847 log 29 140280719336192 Not Found: /static/admin/css/base.css
+WARNING 2026-04-18 21:10:23,852 log 30 140280719336192 Not Found: /static/admin/css/dark_mode.css
+WARNING 2026-04-18 21:10:23,852 log 28 140280719336192 Not Found: /static/admin/js/theme.js
+WARNING 2026-04-18 21:10:23,855 log 30 140280719336192 Not Found: /static/admin/css/dashboard.css
+WARNING 2026-04-18 21:10:23,855 log 29 140280719336192 Not Found: /static/admin/css/nav_sidebar.css
+WARNING 2026-04-18 21:10:23,856 log 28 140280719336192 Not Found: /static/admin/css/responsive.css
+WARNING 2026-04-18 21:10:23,873 log 28 140280719336192 Not Found: /static/admin/js/nav_sidebar.js
+WARNING 2026-04-18 21:10:31,405 log 30 140280719336192 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:10:31,449 log 29 140280719336192 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:10:31,452 log 28 140280719336192 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:10:31,452 log 30 140280719336192 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:10:31,456 log 29 140280719336192 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:10:31,457 log 28 140280719336192 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:10:31,457 log 30 140280719336192 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:10:31,461 log 30 140280719336192 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:10:31,466 log 28 140280719336192 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:10:31,467 log 29 140280719336192 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:10:31,469 log 30 140280719336192 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:10:31,469 log 28 140280719336192 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:10:40,240 log 30 140280719336192 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:10:40,287 log 29 140280719336192 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:10:40,293 log 30 140280719336192 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:10:40,293 log 28 140280719336192 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:10:40,293 log 29 140280719336192 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:10:40,295 log 30 140280719336192 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:10:40,295 log 28 140280719336192 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:10:40,297 log 29 140280719336192 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:10:40,300 log 30 140280719336192 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:10:40,300 log 28 140280719336192 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:10:40,301 log 29 140280719336192 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:10:40,311 log 28 140280719336192 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:11:29,038 log 29 140093165454080 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:11:40,893 log 28 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:11:47,737 log 28 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:11:56,316 log 28 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:13:34,154 log 88 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:14:17,608 log 88 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:14:26,490 log 88 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:15:09,586 log 88 140093165454080 Method Not Allowed: /api/token/
+INFO 2026-04-18 21:15:22,846 views 84 140093165454080 QueryView post called with data: {'query': 'awd', 'k': 3}
+INFO 2026-04-18 21:15:22,846 vector_service 84 140093165454080 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 21:15:22,847 vector_service 84 140093165454080 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 21:15:24,643 views 84 140093165454080 检索到 3 个相关文档片段
+INFO 2026-04-18 21:15:41,662 views 88 140093165454080 QueryView post called with data: {'query': '你是谁', 'k': 3}
+INFO 2026-04-18 21:15:41,662 vector_service 88 140093165454080 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 21:15:41,663 vector_service 88 140093165454080 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 21:15:42,590 views 88 140093165454080 检索到 3 个相关文档片段
+WARNING 2026-04-18 21:16:16,161 log 84 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:16:16,560 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:16:16,560 log 88 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:16:16,561 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:16:16,562 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:16,562 log 88 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:16:16,564 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:16:16,564 log 84 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:16,565 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:16,566 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:16,567 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:16,567 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:16,589 log 86 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:16,629 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:16,669 log 86 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:16,707 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:16,756 log 86 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:16,768 log 88 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:16:27,927 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['你好']}>
+WARNING 2026-04-18 21:16:27,934 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:16:28,002 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:16:28,003 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:16:28,005 log 84 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:16:28,006 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:16:28,007 log 84 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:28,008 log 86 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:28,010 log 88 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:16:28,010 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:28,014 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:28,013 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:28,014 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:28,038 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:28,044 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:28,049 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:16:47,019 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['Vary: Accept\r\n\r\n{\r\n    "query": [\r\n        "该字段是必填项。"\r\n    ]\r\n}']}>
+WARNING 2026-04-18 21:16:47,025 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:16:47,059 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:16:47,060 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:16:47,062 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:16:47,062 log 88 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:16:47,062 log 86 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:16:47,064 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:47,064 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:47,064 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:47,069 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:47,069 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:47,071 log 88 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:47,082 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:47,086 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:47,091 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:47,095 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:47,100 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:50,526 log 88 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:16:50,573 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:16:50,574 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:16:50,575 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:16:50,577 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:50,578 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:50,578 log 86 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:16:50,580 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:50,581 log 84 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:50,582 log 86 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:50,583 log 88 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:16:50,585 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:50,594 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:50,598 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:50,605 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:50,610 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:50,614 log 86 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:50,619 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:16:54,853 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['怎么死']}>
+WARNING 2026-04-18 21:16:54,858 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:16:54,890 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:16:54,894 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:16:54,895 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:16:54,896 log 88 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:16:54,896 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:16:54,897 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:16:54,898 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:54,898 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:54,899 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:54,900 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:54,900 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:16:54,912 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:16:54,916 log 86 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:16:54,921 log 84 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:16:54,926 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:16:54,930 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:17:19,923 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['"query"["怎么死"]']}>
+WARNING 2026-04-18 21:17:19,927 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:17:19,957 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:17:19,958 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:17:19,958 log 88 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:17:19,960 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:17:19,960 log 84 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:17:19,961 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:17:19,962 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:17:19,964 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:17:19,964 log 84 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:17:19,964 log 86 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:17:19,966 log 88 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:17:19,978 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:17:19,982 log 84 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:17:19,987 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:17:19,991 log 88 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:17:19,995 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:17:20,001 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:17:41,515 log 86 140093165454080 Method Not Allowed: /api/token/
+WARNING 2026-04-18 21:17:41,569 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:17:41,571 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:17:41,572 log 86 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:17:41,573 log 84 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:17:41,575 log 86 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:17:41,576 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:17:41,576 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:17:41,578 log 86 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:17:41,578 log 88 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:17:41,580 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:17:41,580 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:17:41,592 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:17:41,609 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:17:41,613 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:17:41,617 log 88 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:17:41,622 log 86 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:17:41,632 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:20:30,611 log 84 140093165454080 Method Not Allowed: /api/upload/
+WARNING 2026-04-18 21:20:30,661 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:20:30,670 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:20:30,670 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:20:30,670 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:20:30,676 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:20:30,677 log 86 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:20:30,678 log 88 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:20:30,683 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:20:30,685 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:20:30,685 log 88 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:20:30,699 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:20:45,193 log 84 140093165454080 Method Not Allowed: /api/query/
+WARNING 2026-04-18 21:20:45,237 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:20:45,245 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:20:45,245 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:20:45,247 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:20:45,249 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:20:45,250 log 84 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:20:45,251 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:20:45,254 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:20:45,254 log 84 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:20:45,268 log 84 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:20:45,268 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+INFO 2026-04-18 21:20:48,713 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['awdawd']}>
+WARNING 2026-04-18 21:20:48,719 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:20:48,755 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:20:48,761 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:20:48,763 log 84 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:20:48,766 log 88 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:20:48,766 log 86 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:20:48,766 log 84 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:20:48,769 log 86 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:20:48,770 log 88 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:20:48,770 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:20:48,785 log 86 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:20:48,785 log 88 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:20:52,894 views 84 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['awdawd']}>
+WARNING 2026-04-18 21:20:52,899 log 84 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:20:52,947 log 86 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:20:52,953 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:20:52,955 log 88 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:20:52,958 log 84 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:20:52,960 log 86 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:20:52,960 log 84 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:20:52,957 log 88 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:20:52,965 log 84 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:20:52,966 log 86 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+WARNING 2026-04-18 21:20:52,966 log 88 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:20:52,984 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+INFO 2026-04-18 21:23:31,243 views 86 140093165454080 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 21:23:31,245 vector_service 86 140093165454080 从 /app/storage/faiss_index 加载 FAISS 索引
+INFO 2026-04-18 21:23:31,245 vector_service 86 140093165454080 Embedding 初始化: model=Qwen3-Embedding-8B, base_url=https://api.scnet.cn/api/llm/v1
+INFO 2026-04-18 21:23:35,878 views 86 140093165454080 检索到 3 个相关文档片段
+INFO 2026-04-18 21:25:35,201 views 86 140093165454080 QueryView post called with data: {'query': 'RAG系统是什么'}
+INFO 2026-04-18 21:25:37,275 views 86 140093165454080 检索到 3 个相关文档片段
+INFO 2026-04-18 21:34:07,450 views 88 140093165454080 QueryView post called with data: <QueryDict: {'_content_type': ['application/json'], '_content': ['awdawd']}>
+WARNING 2026-04-18 21:34:07,456 log 88 140093165454080 Bad Request: /api/query/
+WARNING 2026-04-18 21:34:07,491 log 84 140093165454080 Not Found: /static/rest_framework/css/bootstrap.min.css
+WARNING 2026-04-18 21:34:07,491 log 88 140093165454080 Not Found: /static/rest_framework/css/bootstrap-tweaks.css
+WARNING 2026-04-18 21:34:07,491 log 86 140093165454080 Not Found: /static/rest_framework/css/prettify.css
+WARNING 2026-04-18 21:34:07,493 log 88 140093165454080 Not Found: /static/rest_framework/js/bootstrap.min.js
+WARNING 2026-04-18 21:34:07,493 log 86 140093165454080 Not Found: /static/rest_framework/css/default.css
+WARNING 2026-04-18 21:34:07,497 log 84 140093165454080 Not Found: /static/rest_framework/js/default.js
+WARNING 2026-04-18 21:34:07,497 log 86 140093165454080 Not Found: /static/rest_framework/js/load-ajax-form.js
+WARNING 2026-04-18 21:34:07,498 log 88 140093165454080 Not Found: /static/rest_framework/js/jquery-3.7.1.min.js
+WARNING 2026-04-18 21:34:07,501 log 84 140093165454080 Not Found: /static/rest_framework/js/csrf.js
+WARNING 2026-04-18 21:34:07,501 log 88 140093165454080 Not Found: /static/rest_framework/js/ajax-form.js
+WARNING 2026-04-18 21:34:07,701 log 84 140093165454080 Not Found: /static/rest_framework/js/prettify-min.js
+INFO 2026-04-18 21:34:29,232 views 86 140093165454080 QueryView post called with data: {'query': 'RAG是什么'}
+INFO 2026-04-18 21:34:32,986 views 86 140093165454080 检索到 3 个相关文档片段
+INFO 2026-04-18 21:36:15,118 views 84 140093165454080 QueryView post called with data: {'query': '这是第几个'}
+INFO 2026-04-18 21:36:16,120 views 84 140093165454080 检索到 3 个相关文档片段
+WARNING 2026-04-18 21:48:56,078 log 84 140093165454080 Not Found: /api/chat/
+INFO 2026-04-18 21:49:01,092 views 84 140093165454080 QueryView post called with data: {'query': 'hello'}
+INFO 2026-04-18 21:49:01,589 views 84 140093165454080 检索到 3 个相关文档片段

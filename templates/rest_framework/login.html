@@ -1,0 +1,105 @@
+{% extends "rest_framework/login_base.html" %}
+
+{% block style %}
+    {{ block.super }}
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+        }
+        .well {
+            background-color: white;
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            padding: 40px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        .page-header {
+            border-bottom: none;
+            margin-bottom: 30px;
+        }
+        .page-header h1 {
+            color: #333;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+        .alert {
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .navbar-brand {
+            display: none;
+        }
+        .footer {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+        .footer a:hover {
+            color: #e2e2e2;
+        }
+    </style>
+{% endblock %}
+
+{% block branding %}
+    <h1>RAG 知识库</h1>
+    <p>请登录以访问 API</p>
+{% endblock %}
+
+{% block footer %}
+    <div class="footer">
+        <p>© 2026 RAG 知识库 | <a href="/">返回首页</a></p>
+    </div>
+{% endblock %}

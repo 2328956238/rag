@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | RAG 知识库管理系统{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">RAG 知识库管理系统</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+<div style="float: right; margin-right: 20px;">
+    <a href="/api/" style="color: white; margin-right: 15px;">API文档</a>
+    <a href="/api/health/" style="color: white; margin-right: 15px;">健康检查</a>
+    <a href="/" style="color: white;">返回首页</a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+<style>
+:root {
+    --primary: #4a6fa5;
+    --secondary: #166088;
+    --accent: #17a2b8;
+}
+
+#header {
+    background: var(--primary);
+    color: white;
+}
+
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+    color: white;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: var(--secondary);
+}
+
+div.breadcrumbs {
+    background: var(--accent);
+}
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--primary);
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: var(--secondary);
+}
+
+.selector-chosen h2 {
+    background: var(--accent) !important;
+}
+</style>
+{% endblock %}
