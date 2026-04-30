@@ -246,6 +246,12 @@ VECTOR_STORE_TYPE = env('VECTOR_STORE_TYPE', default='chroma')
 CHROMA_HOST = env('CHROMA_HOST', default='localhost')
 CHROMA_PORT = env('CHROMA_PORT', default=8000)
 FAISS_INDEX_PATH = os.path.join(BASE_DIR, 'storage', 'faiss_index')
+# FAISS 高级配置（方向④：向量库性能调优）
+FAISS_INDEX_TYPE = env('FAISS_INDEX_TYPE', default='ivfpq')       # flat | ivfpq
+FAISS_NLIST = env.int('FAISS_NLIST', default=100)                 # IVF 聚类中心数
+FAISS_NPROBE = env.int('FAISS_NPROBE', default=10)               # 搜索探访聚类数
+FAISS_M = env.int('FAISS_M', default=64)                         # PQ 子量化器数
+FAISS_REBUILD_THRESHOLD = env.int('FAISS_REBUILD_THRESHOLD', default=10000)
 MILVUS_HOST = env('MILVUS_HOST', default='localhost')
 MILVUS_PORT = env('MILVUS_PORT', default=19530)
 MILVUS_COLLECTION = env('MILVUS_COLLECTION', default='rag_knowledge')

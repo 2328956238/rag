@@ -48,7 +48,10 @@ class DocumentViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         queryset = super().get_queryset()
         if not self.request.user.is_staff:
-            queryset = queryset.filter(user=self.request.user)
+            if self.request.user.is_authenticated:
+                queryset = queryset.filter(user=self.request.user)
+            else:
+                queryset = Document.objects.none()
         return queryset
 
     def perform_create(self, serializer):
@@ -102,14 +105,14 @@ class ChatHistoryViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         queryset = super().get_queryset()
         if not self.request.user.is_staff:
-            queryset = queryset.filter(user=self.request.user)
+            if self.request.user.is_authenticated:
+                queryset = queryset.filter(user=self.request.user)
+            else:
+                queryset = Document.objects.none()
         return queryset
 
     def perform_create(self, serializer):
-        if self.request.user.is_authenticated:
-            serializer.save(user=self.request.user)
-        else:
-            serializer.save()
+        serializer.save(user=self.request.user if self.request.user.is_authenticated else None)
 
 
 class UploadDocumentView(APIView):
@@ -154,7 +157,7 @@ class UploadDocumentView(APIView):
 
 @method_decorator(csrf_exempt, name='dispatch')
 class QueryView(APIView):
-    """查询API - 支持匿名和认证用户"""
+    """查询API - 支持匿名和认证用户（集成增强RAG）"""
     authentication_classes = []
     permission_classes = [permissions.AllowAny]
 
@@ -181,23 +184,39 @@ class QueryView(APIView):
 
         query = serializer.validated_data['query']
         k = serializer.validated_data.get('k', 3)
+        use_enhanced = serializer.validated_data.get('use_enhanced', True)
+        use_cache = serializer.validated_data.get('use_cache', True)
+        use_rewrite = serializer.validated_data.get('use_rewrite', True)
+        use_mmr = serializer.validated_data.get('use_mmr', False)
 
         try:
-            # 1. 向量检索相关文档
-            retrieved_docs = vector_service.similarity_search(query, k=k)
-            logger.info(f"检索到 {len(retrieved_docs)} 个相关文档片段")
+            if use_enhanced:
+                # 使用增强版 RAG（含追踪、改写、缓存）
+                def search_fn(q, k=k):
+                    return vector_service.similarity_search(q, k=k)
 
-            # 2. LLM 生成回答
-            if retrieved_docs:
-                result = llm_service.answer_with_rag(query, retrieved_docs)
+                result = llm_service.enhanced_rag(
+                    query=query,
+                    search_fn=search_fn,
+                    k=k,
+                    use_cache=use_cache,
+                    use_rewrite=use_rewrite,
+                    use_mmr=use_mmr,
+                )
                 answer = result['answer']
                 sources = result.get('sources', [])
             else:
-                # 没有检索到相关文档，直接让 LLM 回答
-                answer = llm_service.generate_answer(query, context="")
-                sources = []
+                # 使用标准 RAG
+                retrieved_docs = vector_service.similarity_search(query, k=k)
+                if retrieved_docs:
+                    result = llm_service.answer_with_rag(query, retrieved_docs)
+                    answer = result['answer']
+                    sources = result.get('sources', [])
+                else:
+                    answer = llm_service.generate_answer(query, context="")
+                    sources = []
 
-            # 3. 保存聊天历史（尝试关联用户）
+            # 保存聊天历史
             try:
                 user = self._try_get_user(request)
                 chat = ChatHistory.objects.create(
@@ -205,14 +224,6 @@ class QueryView(APIView):
                     query=query,
                     response=answer
                 )
-                if retrieved_docs:
-                    doc_ids = set()
-                    for doc in retrieved_docs:
-                        if 'doc_id' in doc.metadata:
-                            doc_ids.add(doc.metadata['doc_id'])
-                    if doc_ids:
-                        documents = Document.objects.filter(id__in=doc_ids)
-                        chat.documents_used.set(documents)
             except Exception as e:
                 logger.warning(f"保存聊天历史失败: {e}")
 
@@ -220,7 +231,7 @@ class QueryView(APIView):
                 'answer': answer,
                 'sources': sources,
                 'query': query,
-                'docs_count': len(retrieved_docs)
+                'docs_count': len(sources),
             })
 
         except Exception as e:
@@ -231,6 +242,202 @@ class QueryView(APIView):
                 'query': query
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+
+# ── 新增：可观测性 API 端点 ─────────────────────────────────────
+
+class TracingView(APIView):
+    """全链路追踪查看API（方向⑥）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        """获取最近的追踪数据"""
+        from rag.services.tracing import rag_tracer, format_trace_report
+
+        limit = int(request.query_params.get('limit', 20))
+        slow = request.query_params.get('slow')
+        threshold = float(request.query_params.get('threshold', 3000))
+
+        if slow:
+            traces = rag_tracer.get_slow_traces(
+                threshold_ms=threshold, limit=limit
+            )
+        else:
+            traces = rag_tracer.get_recent_traces(limit=limit)
+
+        summary = rag_tracer.get_summary()
+
+        return Response({
+            'summary': summary,
+            'traces': traces,
+            'trace_count': len(traces),
+        })
+
+    def delete(self, request):
+        """清空追踪数据"""
+        from rag.services.tracing import rag_tracer
+        rag_tracer._traces.clear()
+        return Response({'message': '追踪数据已清空'})
+
+
+class EmbeddingServiceView(APIView):
+    """Embedding 微服务API（方向⑤）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        """获取 Embedding 服务状态"""
+        from rag.services.embedding_service import embedding_service
+        return Response({
+            'stats': embedding_service.get_stats(),
+            'health': embedding_service.health_check(),
+        })
+
+    def post(self, request):
+        """调用 Embedding 服务"""
+        from rag.services.embedding_service import embedding_service
+
+        text = request.data.get('text', '')
+        texts = request.data.get('texts', [])
+
+        if not text and not texts:
+            return Response(
+                {'error': '请提供 text 或 texts 参数'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if text:
+            result = embedding_service.embed_query(text)
+            return Response({
+                'vector': result.vector.tolist(),
+                'dimension': result.dimension,
+                'latency_ms': result.latency_ms,
+                'cache_hit': result.cache_hit,
+                'model': result.model,
+            })
+
+        if texts:
+            result = embedding_service.embed_documents(texts)
+            return Response({
+                'vectors': [r.vector.tolist() for r in result.results],
+                'dimension': result.results[0].dimension if result.results else 0,
+                'total_latency_ms': result.total_latency_ms,
+                'avg_latency_ms': result.avg_latency_ms,
+                'cache_hits': result.cache_hits,
+            })
+
+
+class CacheServiceView(APIView):
+    """缓存服务API（方向⑤）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        """获取缓存统计"""
+        from rag.services.cache_service import rag_cache
+        return Response(rag_cache.get_stats())
+
+    def delete(self, request):
+        """清空缓存"""
+        from rag.services.cache_service import rag_cache
+        cache_type = request.data.get('cache_type', None)
+        rag_cache.clear(cache_type=cache_type)
+        return Response({'message': f'缓存已清空: {cache_type or "all"}'})
+
+
+class EvaluationView(APIView):
+    """检索评估API（方向④）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        """获取评估结果摘要或运行对比实验"""
+        from rag.services.evaluation import (
+            evaluator, run_comparison_experiment, create_test_set_from_db
+        )
+
+        action = request.query_params.get('action', 'status')
+
+        if action == 'status':
+            return Response({
+                'test_queries_count': len(evaluator.test_queries),
+                'has_test_data': len(evaluator.test_queries) > 0,
+            })
+
+        elif action == 'build_test_set':
+            max_queries = int(request.query_params.get('max_queries', 30))
+            count = create_test_set_from_db(max_queries=max_queries)
+            return Response({
+                'message': f'已生成 {count} 条测试查询',
+                'count': count,
+            })
+
+        elif action == 'run_comparison':
+            report = run_comparison_experiment(k=5)
+            return Response(report.to_dict())
+
+        else:
+            return Response({
+                'error': f'未知操作: {action}',
+                'available_actions': ['status', 'build_test_set', 'run_comparison'],
+            })
+
+
+class QueryRewriteView(APIView):
+    """Query 改写API（方向⑤）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        """改写查询"""
+        from rag.services.query_rewriter import query_rewriter
+
+        query = request.data.get('query', '')
+        if not query:
+            return Response(
+                {'error': '请提供 query 参数'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        use_llm = request.data.get('use_llm', False)
+        result = query_rewriter.rewrite(query, use_llm=use_llm)
+        sub_queries = query_rewriter.get_sub_queries(query)
+
+        return Response({
+            'original': result.original,
+            'rewritten': result.rewritten,
+            'strategy': result.strategy,
+            'intent': result.intent,
+            'sub_queries': sub_queries,
+            'confidence': result.confidence,
+        })
+
+
+class FaissIndexView(APIView):
+    """FAISS 索引管理API（方向④）"""
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        """获取索引统计"""
+        stats = vector_service.get_faiss_stats()
+        return Response(stats)
+
+    def post(self, request):
+        """索引操作"""
+        action = request.data.get('action', 'stats')
+
+        if action == 'rebuild':
+            result = vector_service.rebuild_faiss_index()
+            return Response(result)
+
+        return Response(
+            {'error': f'未知操作: {action}'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+# ── 原有视图 ────────────────────────────────────────────────────
 
 def index_view(request):
     """首页视图"""
@@ -447,7 +654,18 @@ def health_check(request):
     except Exception as e:
         checks['vector_db'] = {'status': 'error', 'error': str(e)}
 
-    all_ok = all(check.get('status') == 'ok' for check in checks.values())
+    # Embedding 服务检查
+    try:
+        from rag.services.embedding_service import embedding_service
+        health = embedding_service.health_check()
+        checks['embedding_service'] = health
+    except Exception as e:
+        checks['embedding_service'] = {'status': 'error', 'error': str(e)}
+
+    all_ok = all(
+        check.get('status') == 'ok' or check.get('status') == 'healthy'
+        for check in checks.values()
+    )
     status_code = 200 if all_ok else 503
 
     return JsonResponse({

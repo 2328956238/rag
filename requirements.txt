@@ -30,6 +30,11 @@ openai>=1.0
 python-docx>=1.0   # 支持 .docx 文件
 pypdf>=3.0         # 支持 .pdf 文件
 
+# OpenTelemetry（方向⑥：全链路可观测）
+opentelemetry-api>=1.20.0
+opentelemetry-sdk>=1.20.0
+opentelemetry-exporter-otlp-proto-http>=1.20.0
+
 # 其他工具
 python-dotenv>=1.0.0  # 环境变量
 gunicorn>=21.0.0  # WSGI服务器

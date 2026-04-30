@@ -382,7 +382,7 @@ curl -X POST http://localhost:8000/api/query/ \
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // ========== API 配置 ==========
-        const API_BASE = 'http://192.168.0.109:8000';
+        const API_BASE = window.location.origin;
 
         // ========== Token 管理 ==========
         const TOKEN_KEY = 'rag_jwt_token';
@@ -627,7 +627,7 @@ curl -X POST http://localhost:8000/api/query/ \
             formData.append('file', file);
 
             try {
-                const resp = await fetch(API_BASE + '/api/documents/upload', {
+                const resp = await fetch(API_BASE + '/api/upload/', {
                     method: 'POST',
                     headers: {
                         'Authorization': 'Bearer ' + token
@@ -641,7 +641,7 @@ curl -X POST http://localhost:8000/api/query/ \
                 }
 
                 const data = await resp.json();
-                successEl.innerHTML = '<i class="bi bi-check-circle"></i> 上传成功！已分割为 ' + data.chunks_count + ' 个文本块';
+                successEl.innerHTML = '<i class="bi bi-check-circle"></i> 上传成功！文件 ' + data.filename + ' 已加入处理队列';
                 successEl.classList.remove('d-none');
                 fileInput.value = '';
                 

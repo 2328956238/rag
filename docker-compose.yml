@@ -136,6 +136,8 @@ services:
       - CELERY_BROKER_URL=redis://:redispassword@redis:6379/0
       - CELERY_RESULT_BACKEND=redis://:redispassword@redis:6379/0
     volumes:
+      - ./rag:/app/rag
+      - ./rag_project:/app/rag_project
       - ./storage:/app/storage
       - ./media:/app/media
       - ./logs:/app/logs

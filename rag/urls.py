@@ -32,11 +32,26 @@ urlpatterns = [
     
     # 自定义端点
     path('upload/', views.UploadDocumentView.as_view(), name='upload'),
+    path('documents/upload/', views.UploadDocumentView.as_view(), name='upload-documents'),
     path('query/', views.QueryView.as_view(), name='query'),
     path('chat/', views.chat_page, name='chat'),
     
     # 健康检查
     path('health/', views.health_check, name='health'),
+    
+    # ===== 新增 API（方向④⑤⑥） =====
+    # 全链路追踪（方向⑥）
+    path('tracing/', views.TracingView.as_view(), name='tracing'),
+    # Embedding 微服务（方向⑤）
+    path('embedding/', views.EmbeddingServiceView.as_view(), name='embedding'),
+    # 缓存服务（方向⑤）
+    path('cache/', views.CacheServiceView.as_view(), name='cache'),
+    # 检索评估 / 对比实验（方向④）
+    path('evaluate/', views.EvaluationView.as_view(), name='evaluate'),
+    # Query 改写（方向⑤）
+    path('rewrite/', views.QueryRewriteView.as_view(), name='rewrite'),
+    # FAISS 索引管理（方向④）
+    path('faiss/', views.FaissIndexView.as_view(), name='faiss'),
 ]
 
 # 为向后兼容性添加旧版FastAPI路由（可选）

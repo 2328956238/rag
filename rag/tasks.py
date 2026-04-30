@@ -6,15 +6,15 @@ import time
 from celery import shared_task
 from django.core.mail import send_mail
 from django.conf import settings
-from .models import Document
-from app.services.document_service import document_service
-from app.services.vector_service import vector_service
+from .models import Document, DocumentChunk
+from rag.services.document_service import document_service
+from rag.services.vector_service import vector_service
 
 
 @shared_task
 def process_document_async(doc_id, file_path):
     """
-    异步处理文档：解析、分块、向量化
+    异步处理文档：解析、分块、向量化、保存分块记录
     """
     try:
         # 获取文档对象
@@ -22,15 +22,32 @@ def process_document_async(doc_id, file_path):
         doc.status = 'processing'
         doc.save()
         
-        # 处理文档
+        # 处理文档（分块）
         chunks = document_service.process_document(file_path)
         
         # 存入向量数据库
-        vector_service.add_documents(chunks, doc_id=str(doc_id))
+        if chunks:
+            vector_service.add_documents(chunks, doc_id=str(doc_id))
+        
+        # 保存分块记录到数据库（用于查询来源和文档列表）
+        chunk_objects = []
+        for i, chunk in enumerate(chunks):
+            chunk_objects.append(
+                DocumentChunk(
+                    document=doc,
+                    chunk_index=i,
+                    chunk_text=chunk.page_content,
+                    vector_id=f"{doc_id}_{i}",
+                    metadata=chunk.metadata,
+                )
+            )
+        DocumentChunk.objects.bulk_create(chunk_objects, ignore_conflicts=True)
         
         # 更新文档状态
+        from django.utils import timezone
         doc.status = 'ready'
         doc.chunk_count = len(chunks)
+        doc.processed_at = timezone.now()
         doc.save()
         
         return {

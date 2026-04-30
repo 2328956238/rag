@@ -134,3 +134,24 @@ class QuerySerializer(serializers.Serializer):
         help_text="限制在特定文档中搜索"
     )
     user_id = serializers.IntegerField(required=False)
+# 新增增强 RAG 查询参数
+    use_enhanced = serializers.BooleanField(
+        default=True,
+        required=False,
+        help_text="是否使用增强版RAG（含追踪/改写/缓存）"
+    )
+    use_cache = serializers.BooleanField(
+        default=True,
+        required=False,
+        help_text="是否使用缓存"
+    )
+    use_rewrite = serializers.BooleanField(
+        default=True,
+        required=False,
+        help_text="是否使用Query改写"
+    )
+    use_mmr = serializers.BooleanField(
+        default=False,
+        required=False,
+        help_text="是否使用MMR混合检索"
+    )

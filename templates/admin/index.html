@@ -1,0 +1,90 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+    {% if app_list %}
+        {% for app in app_list %}
+            <div class="module">
+                <table style="width:100%; border-collapse: collapse;" id="app-{{ app.app_label }}">
+                    <caption>
+                        <a href="{{ app.app_url }}" class="section" title="{% blocktrans with name=app.name %}Models in the {{ name }} application{% endblocktrans %}">{{ app.name }}</a>
+                    </caption>
+                    {% for model in app.models %}
+                        <tr class="model-{{ model.object_name|lower }}">
+                            <th scope="row" style="padding: 10px 16px;">
+                                {{ model.icon }} 
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}" style="font-size: 14px;">{{ model.name }}</a>
+                                {% else %}
+                                    {{ model.name }}
+                                {% endif %}
+                            </th>
+
+                            {% if model.admin_url %}
+                                <td style="padding: 10px 8px; text-align: right; white-space: nowrap;">
+                                    <a href="{{ model.admin_url }}" class="changelink" style="margin-right: 8px;">
+                                        {% trans '查看列表' %}
+                                    </a>
+                                    {% if model.add_url %}
+                                        <a href="{{ model.add_url }}" class="addlink" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none; font-size: 12px;">
+                                            {% trans '添加' %}
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            {% else %}
+                                <td style="padding: 10px 8px; text-align: right; white-space: nowrap;">
+                                    <span style="color: #9ca3af;">{% trans '无权限' %}</span>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>{% trans "You don't have permission to view or edit anything." %}</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related" style="width: 320px; margin-left: 24px;">
+    <div class="module" id="recent-actions-module">
+        <h2>{% trans 'Recent actions' %}</h2>
+        <h3>{% trans 'My actions' %}</h3>
+            {% load log %}
+            {% get_admin_log 10 as admin_log for_user user %}
+            {% if not admin_log %}
+            <p style="padding: 16px; color: #9ca3af;">{% trans 'None available' %}</p>
+            {% else %}
+            <ul class="actionlist" style="padding: 12px 16px; margin: 0;">
+            {% for entry in admin_log %}
+            <li style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; list-style: none;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">
+                        {% if entry.is_addition %}➕{% elif entry.is_change %}✏️{% elif entry.is_deletion %}🗑️{% endif %}
+                    </span>
+                    <div style="flex: 1;">
+                        <div style="font-size: 13px; color: #374151;">
+                            {% if entry.is_deletion or not entry.get_admin_url %}
+                                {{ entry.object_repr }}
+                            {% else %}
+                                <a href="{{ entry.get_admin_url }}" style="color: #4f46e5;">{{ entry.object_repr }}</a>
+                            {% endif %}
+                        </div>
+                        <div style="font-size: 11px; color: #9ca3af; margin-top: 2px;">
+                            {% if entry.content_type %}
+                                <span>{{ entry.content_type.name }}</span>
+                            {% endif %}
+                            <span> • {{ entry.action_time|date:"Y-m-d H:i" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+            </ul>
+            {% endif %}
+    </div>
+</div>
+{% endblock %}
